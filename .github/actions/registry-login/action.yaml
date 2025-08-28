@@ -1,0 +1,29 @@
+name: Registry Login
+description: Logs in to a container registry
+
+inputs:
+  registry_type:
+    required: true
+    description: plain
+  registry:
+    required: false
+    description: Registry hostname (used for plain login)
+  plain_username:
+    required: false
+    description: Username for plain login
+  plain_password:
+    required: false
+    description: Password for plain login
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: Login (Plain)
+      if: ${{ inputs.registry_type == 'plain' }}
+      shell: bash
+      run: |
+        uds zarf tools registry login \
+          --username "${{ inputs.plain_username }}" \
+          --password "${{ inputs.plain_password }}" \
+          "${{ inputs.registry }}"

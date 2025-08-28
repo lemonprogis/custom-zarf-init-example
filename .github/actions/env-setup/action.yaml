@@ -1,0 +1,18 @@
+name: Env Setup
+description: Setup needed dependencies for building, scanning, etc.
+
+inputs:
+  uds_version:
+    description: Version of UDS CLI to install
+    default: v0.25.0
+
+runs:
+  using: composite
+  steps:
+    - name: UDS CLI Setup
+      uses: ./.github/actions/uds-cli-setup
+      with:
+        version: ${{ inputs.uds_version }}
+
+    - name: Grype Setup
+      uses: ./.github/actions/grype-setup

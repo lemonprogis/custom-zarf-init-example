@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/defenseunicorns/maru-runner/refs/heads/main/tasks.schema.json
+
+variables:
+  - name: REGISTRY
+    default: ghcr.io
+
+tasks:
+  - name: build-zarf-init
+    description: create and publish zarf init package
+    actions:
+      - description: create zarf init package
+        cmd: |
+          ZARF_CONFIG=src/zarf-init/zarf-config.yaml uds zarf package create src/zarf-init --confirm --no-progress
+
+  - name: publish-zarf-init
+    description: create and publish zarf init package
+    actions:
+      - description: create zarf init package
+        cmd: |
+          ARCH=amd64
+          INIT_VERSION=$(uds zarf tools yq -r '.metadata.version' src/zarf-init/zarf.yaml)
+          uds zarf package publish zarf-init-${ARCH}-${INIT_VERSION}.tar.zst oci://${REGISTRY}/lemonprogis/custom-zarf-init-example

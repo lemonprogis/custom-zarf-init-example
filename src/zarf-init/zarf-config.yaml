@@ -1,0 +1,17 @@
+package:
+  create:
+    # These values are sourced from and updated with https://github.com/zarf-dev/zarf/blob/main/zarf-config.toml
+    set:
+      agent_image_domain: "ghcr.io/"
+      agent_image: "zarf-dev/zarf/agent"
+      agent_image_tag: "v0.61.0"
+
+      injector_version: ""
+      injector_amd64_shasum: ""
+      injector_arm64_shasum: ""
+
+      registry_image_domain: ""
+      registry_image: ""
+      registry_image_tag: ""
+
+      gitea_image: ""
