@@ -4,7 +4,7 @@ package:
     set:
       agent_image_domain: "ghcr.io/"
       agent_image: "zarf-dev/zarf/agent"
-      agent_image_tag: "v0.61.0"
+      agent_image_tag: "v0.71.1"
 
       injector_version: ""
       injector_amd64_shasum: ""
@@ -13,5 +13,9 @@ package:
       registry_image_domain: ""
       registry_image: ""
       registry_image_tag: ""
+
+      proxy_image_domain: ""
+      proxy_image: ""
+      proxy_image_tag: ""
 
       gitea_image: ""

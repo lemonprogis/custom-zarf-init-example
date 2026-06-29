@@ -4,7 +4,7 @@ description: Setup needed dependencies for building, scanning, etc.
 inputs:
   uds_version:
     description: Version of UDS CLI to install
-    default: v0.25.0
+    default: v0.27.21
 
 runs:
   using: composite
